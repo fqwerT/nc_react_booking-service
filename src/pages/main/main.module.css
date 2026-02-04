@@ -1,0 +1,58 @@
+.mainPageContent {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mainPage {
+  height: 100% !important;
+  width: 100% !important;
+  display: flex;
+
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mainPageHeader {
+  width: 100%;
+  height: 90px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+
+.bookingsCalendar {
+  width: 100%;
+  height: 100%;
+ 
+  border: 1px solid #80808049;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.bookingsCalendar h3 {
+  margin: 0;
+}
+
+.periodBookingsList h4 {
+  margin:0;
+}
+
+.bookingsBodyContent {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap:8px;
+}
+
+.createBookingForm {
+  display: flex;
+  flex-direction: column;
+  gap:4px;
+  padding: 6px;
+}

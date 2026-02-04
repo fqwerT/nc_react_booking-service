@@ -1,0 +1,9 @@
+.userProfile {
+    border: 1px solid #80808049;
+    padding: 12px;
+    border-radius: 12px;
+}
+
+.userName {
+        margin: 0!important;
+    }
