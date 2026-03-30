@@ -35,3 +35,33 @@ export const createBooking = (body) => {
       throw err;
     });
 };
+
+
+
+export const getBookingsByRoomID = (id) => {
+ return axios
+    .get(`${serverUrl}/bookings/by_room?room_id=${id}`, {
+      headers: "Content-type:application/json",
+      Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+    })
+    .then((res) => {
+      return res;
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
+export const getBookingsByUserID = (id) => {
+ return axios
+    .get(`${serverUrl}/bookings/by_user?user_id=${id}`, {
+      headers: "Content-type:application/json",
+      Authorization: `Bearer ${localStorage.getItem("access_token")}`,
+    })
+    .then((res) => {
+      return res;
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};

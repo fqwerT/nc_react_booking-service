@@ -3,11 +3,14 @@ import { useLocation, useNavigate } from "react-router";
 import {  SECURED_ROUTES, UNSECURED_ROUTES } from "../../app";
 import { getAuth } from "../../api";
 import { userStore } from "../../store";
+import { getRooms } from "../../api/rooms";
+import { roomsStore } from "../../store/roomsStore";
 
 export const AuthProvider = ({ children }) => {
   const location = useLocation();
   const access_token = localStorage.getItem("access_token");
   const setUser = userStore((state) => state.setUserData);
+  const setRooms = roomsStore((state) => state.setRooms);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -47,7 +50,18 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const access_token = localStorage.getItem("access_token");
     if (access_token) {
-      getAuth().then((res) => setUser(res.data));
+      getAuth()
+        .then((res) => {
+          setUser(res.data);
+          getRooms()
+            .then((res) => {
+              setRooms(res.data);
+            })
+            .catch((err) => console.log(err));
+        })
+        .catch((err) => {
+          console.log(err);
+        });
     }
   }, [localStorage]);
 

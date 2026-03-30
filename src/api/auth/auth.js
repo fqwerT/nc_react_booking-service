@@ -19,6 +19,7 @@ export const register = async (data) => {
     email: data.email,
     full_name: data.name,
     password: data.password,
+
   });
 
   if (res.data.access_token) {

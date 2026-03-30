@@ -46,6 +46,7 @@ export const Login = () => {
         <Input
           placeholder="пароль"
           type={"password"}
+          
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />

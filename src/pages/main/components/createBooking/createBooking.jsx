@@ -1,13 +1,24 @@
 import { Button, Select, Input } from "antd";
 import { BOOKING_TIME_PERIODS, BOOKINGS_ROOMS } from "../../../../app";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import classes from "../../main.module.css";
 import { TimePicker } from "antd";
+import { getRoomById } from "../../../../api";
 
-export const CreateBooking = ({ isActive, handleCreateBooking }) => {
+export const CreateBooking = ({
+  isActive = true,
+  handleCreateBooking,
+  roomId = "",
+}) => {
   const [name, setName] = useState("");
-  const [roomNum, setRoomNum] = useState(null);
   const [timeRange, setTimeRange] = useState(null);
+  const [room, setRoom] = useState(null);
+
+  useEffect(() => {
+    getRoomById(roomId)
+      .then((res) => setRoom(res.data[0]))
+      .catch((err) => console.log(err));
+  }, [roomId]);
 
   const validateTimeRange = (times) => {
     if (!times || times.length < 2) return false;
@@ -15,13 +26,13 @@ export const CreateBooking = ({ isActive, handleCreateBooking }) => {
     const [start, end] = times;
     const duration = end.diff(start, "minute");
 
-    return duration >= 30 && duration <= 24 * 60; 
+    return duration >= 30 && duration <= 24 * 60;
   };
 
   const createBooking = () => {
     const validatedTime = validateTimeRange(timeRange);
     if (validatedTime) {
-      handleCreateBooking(name, roomNum, timeRange);
+      handleCreateBooking(name, room.id, timeRange);
     } else {
       alert.error("Ошибка!", "Выберите промежуток от 30 минут до 24 часов");
     }
@@ -35,14 +46,15 @@ export const CreateBooking = ({ isActive, handleCreateBooking }) => {
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
-      <Select
+      {/* <Select
         placeholder="Номер команты для бронирования"
-        onChange={(value) => setRoomNum(value)}
+        onChange={(value) => setRoomId(value)}
       >
-        {BOOKINGS_ROOMS.map((room) => {
-          return <Select.Option key={room}>{room}</Select.Option>;
+        {roomsVariants.map((room) => {
+          return <Select.Option key={room.id}>{room.name}</Select.Option>;
         })}
-      </Select>
+      </Select> */}
+      <Input value={ room ? room.name : ""} disabled/>
 
       <TimePicker.RangePicker
         format="HH:mm"
@@ -66,10 +78,7 @@ export const CreateBooking = ({ isActive, handleCreateBooking }) => {
       <Button
         onClick={createBooking}
         disabled={
-          !name.length ||
-          !roomNum ||
-          !timeRange ||
-          !validateTimeRange(timeRange)
+          !name.length || !roomId || !timeRange || !validateTimeRange(timeRange)
         }
       >
         Сохранить

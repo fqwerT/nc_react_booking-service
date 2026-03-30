@@ -1,10 +1,19 @@
-import { Typography } from "antd";
+import { Badge, Tooltip, Typography } from "antd";
 import dayjs from "dayjs";
-import { useMemo,  } from "react";
+import { useMemo, useState } from "react";
 import { TIME_FORMAT } from "../../../../app";
 import classes from "./celRenderer.module.css";
+import { CreateBooking } from "../createBooking";
+import { Popover } from 'antd'; 
 
-export const CellRenderer = ({ date, bookingsList = [] }) => {
+export const CellRenderer = ({
+  date,
+  bookingsList = [],
+  createBookingHandler = () => {},
+  roomId = "",
+}) => {
+  const [open, setOpen] = useState(false);
+
   const events = useMemo(() => {
     const currentEvents =
       bookingsList.filter((booking) => {
@@ -25,20 +34,45 @@ export const CellRenderer = ({ date, bookingsList = [] }) => {
     return bookingsList.length ? currentEvents : [];
   }, [date, bookingsList]);
 
+  const handleOpenChange = (newOpen) => {
+    setOpen(newOpen);
+  };
   return (
-    <div className={classes.dayEvent}>
-      <ul className={classes.eventContainer}>
-        {events.slice(0, 2).map((event) => {
-          return (
-            <li className={classes.badge}>
-              <Typography.Text className={classes.badge_text}>
-                {dayjs(event.check_in).format(TIME_FORMAT)}/
-                {dayjs(event.check_out).format(TIME_FORMAT)}
-              </Typography.Text>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <Popover
+      content={
+        <div className={classes.createBookingContainer}>
+          <CreateBooking
+            handleCreateBooking={(name, roomID, period) => {
+              createBookingHandler(name, roomID, period);
+              setOpen(false);
+            }}
+            roomId={roomId}
+          />
+        </div>
+      }
+      trigger="click"
+      styles={{ container: { width: "300px", height: "200px" } }}
+      open={open}
+      onOpenChange={handleOpenChange}
+      placement="rightTop"
+    >
+      <div className={classes.dayEvent}>
+        <ul className={classes.eventContainer}>
+          {events.slice(0, 2).map((event, index) => {
+            return (
+              <Tooltip title={`Забронированно ${event.guest_name}`}>
+                <Badge
+                  status={event.status === "confirmed" ? "success" : "error"}
+                  text={`${dayjs(event.check_in).format(TIME_FORMAT)} - ${dayjs(event.check_out).format(TIME_FORMAT)}`}
+                />
+              </Tooltip>
+            );
+          })}
+          {events.length > 2 && (
+            <li className={classes.moreEvents}>+{events.length - 2}</li>
+          )}
+        </ul>
+      </div>
+    </Popover>
   );
 };

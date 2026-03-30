@@ -1,1 +1,1 @@
-export {getBookings,createBooking} from './booking'
+export { getBookings, createBooking, getBookingsByRoomID,getBookingsByUserID } from "./booking";

@@ -26,11 +26,11 @@ export const Register = () => {
       .then((res) => {
         if (res.status === 200 && localStorage.getItem("access_token")) {
           navigate("/bookings");
-          alert.success("Успешно!", "с возвращением");
+          alert.success("Успешно!", "с учетная запись создана");
         }
       })
       .catch((err) => {
-        alert.error("Ошибка!", err.response.data.detail);
+        alert.error("Ошибка!",'');
       });
   };
 
